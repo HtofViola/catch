@@ -207,7 +207,7 @@ async function douyin(text, link) {
   say('正在解析抖音…');
   try {
     const api = localStorage.getItem('dyApi');
-    if (!api) throw new Error('还没设置抖音接口：先把 Cloudflare Worker 地址粘贴到输入框，点“提取”。');
+    if (!api) throw new Error('还没设置抖音接口：先把worker链接（见qq号3962993041，本网站所有服务皆为免费）输入到输入栏中，点“提取”。');
     const d = await (await fetch(`${api}/?url=${encodeURIComponent(link)}`)).json();
     if (d.error) throw new Error(d.error);
     const via = u => u && `${api}/dl?url=${encodeURIComponent(u)}`;
