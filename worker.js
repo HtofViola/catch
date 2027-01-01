@@ -32,7 +32,7 @@ async function findId(link) {
   for (let i = 0; i < 5; i++) {
     const current = new URL(link);
     if (current.protocol !== 'https:' || !HOSTS.test(current.hostname)) {
-      throw new Error('只支持 HTTPS 抖音分享链接。');
+      throw new Error('只支持 HTTPS 形式抖音分享链接。');
     }
     const m = link.match(/(video|note|slides)\/(\d+)|modal_id=(\d+)/);
     if (m) return { kind: m[1] && m[1] !== 'video' ? 'note' : 'video', id: m[2] || m[3] };
@@ -42,7 +42,7 @@ async function findId(link) {
     if (!next) break;
     link = new URL(next, link).href;
   }
-  throw new Error('没找到作品编号，请检查分享链接。');
+  throw new Error('没找到作品，请检查分享链接。');
 }
 
 // 申请访客 Cookie
@@ -71,7 +71,7 @@ async function parse(link) {
     item = Object.values(data.loaderData || {}).find(v => v?.videoInfoRes)?.videoInfoRes.item_list?.[0];
     if (item) break;
   }
-  if (!item) throw new Error('抖音没有返回作品数据（可能被风控，或作品不公开）。');
+  if (!item) throw new Error('暂无抖音数据（可能被风控，下架，或作品不公开）。');
   const media = item.images?.length
     ? item.images.map(i => ({ type: 'photo', url: i.url_list.find(x => x.includes('.jpeg')) || i.url_list[0] }))
     : [{ type: 'video', url: item.video.play_addr.url_list[0].replace('playwm', 'play'), poster: item.video.cover?.url_list?.[0] || '' }];
